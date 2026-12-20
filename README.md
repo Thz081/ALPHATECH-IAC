@@ -1,14 +1,17 @@
 # ALPHATECH-IAC 🚀
 Repositório de estudos em **Infraestrutura como Código (IaC)** utilizando **Terraform** e **Docker**.  
 Aqui ficam organizadas todas as atividades práticas, desde criação de containers até o gerenciamento de infraestrutura via código.
+
+A manutenção do laboratório fica neste repositório. [FAP-IAC](https://github.com/Thz081/FAP-IAC) conserva a entrega original.
+
 ---
 ## 📁 Estrutura do Repositório
 ```
 ALPHATECH-IAC/
-└── iac-lab/
-    └── terraform/
-        ├── main.tf                  # Configuração principal do Terraform
-        └── .terraform.lock.hcl     # Lock file de versões dos providers
+├── docs/
+└── terraform/
+    ├── main.tf                  # Configuração principal do Terraform
+    └── .terraform.lock.hcl     # Lock file de versões dos providers
 ```
 ---
 ## 🛠️ Tecnologias Utilizadas
@@ -64,7 +67,7 @@ docker exec -it <nome-do-container> bash
 ---
 ## 📋 Atividades
 ### ✅ Atividade 01 — Container Ubuntu com Terraform
-**Pasta:** `iac-lab/terraform/`
+**Pasta:** `terraform/`
 Provisionamento de um container Ubuntu 22.04 via Terraform + Docker provider.  
 O Terraform gerencia o ciclo de vida completo: pull da imagem, criação e manutenção do container.
 **Recursos criados:**
@@ -79,10 +82,13 @@ O Terraform gerencia o ciclo de vida completo: pull da imagem, criação e manut
 # 1. Clone o repositório
 git clone https://github.com/Thz081/ALPHATECH-IAC.git
 # 2. Acesse a pasta da atividade
-cd ALPHATECH-IAC/iac-lab/terraform
-# 3. Inicialize o Terraform
+cd ALPHATECH-IAC/terraform
+# 3. Valide a configuração sem criar recursos
+terraform fmt -check
+terraform init -backend=false -lockfile=readonly
+terraform validate
+# 4. Para executar o laboratório com Docker, inicialize o backend local
 terraform init
-# 4. Verifique o plano
 terraform plan
 # 5. Aplique a infraestrutura
 terraform apply
